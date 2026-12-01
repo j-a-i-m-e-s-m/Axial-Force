@@ -63,7 +63,7 @@
 // //////////////////////////////////////
 
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+//import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
  
@@ -73,7 +73,7 @@ import 'Pantallas/pant_graf.dart';
 import 'Pantallas/pant_tabla.dart';
 import 'Pantallas/pant_pdf.dart';
 import 'providers/trajectory_provider.dart';
-import 'web/home_web.dart';
+//import 'web/home_web.dart';
  
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -131,8 +131,10 @@ class MyApp extends StatelessWidget {
                 const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           ), dialogTheme: DialogThemeData(backgroundColor: Colors.white),
         ),
-        home: kIsWeb ? const HomeWeb() : const SplashScreen(),
+        //home: kIsWeb ? const HomeWeb() : const SplashScreen(),
+        initialRoute: 'splash',
         routes: {
+          'splash': (context) => const SplashScreen(),
           '/sarta':    (context) => const MainScreen(),
           '/graficos': (context) => GraficosScreen(),
           '/tabla':    (context) => TablaScreen(),

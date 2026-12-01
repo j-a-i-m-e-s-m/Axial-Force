@@ -662,7 +662,7 @@ class _MainBody extends StatelessWidget {
             child: Image.asset(
               'assets/images/tuberia.png',
               fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => const _TuberiaPlaceholder(),
+              errorBuilder: (_, _,_) => const _TuberiaPlaceholder(),
             ),
           ),
  
@@ -738,7 +738,7 @@ class _SartaTableState extends State<_SartaTable> {
   @override
   Widget build(BuildContext context) {
     return Consumer<TrajectoryProvider>(
-      builder: (_, prov, __) {
+      builder: (_, prov, _) {
         _pruneControllers(prov.rows);
  
         return Column(
@@ -976,9 +976,9 @@ class _BottomBar extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                 decoration: BoxDecoration(
-                  color: azul_tanis.withOpacity(0.08),
+                  color: azul_tanis.withValues(alpha:0.08),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: azul_tanis.withOpacity(0.2)),
+                  border: Border.all(color: azul_tanis.withValues(alpha:0.2)),
                 ),
                 child: Text(
                   '$rowCount componente${rowCount != 1 ? 's' : ''}',
@@ -1042,7 +1042,7 @@ class _BottomBar extends StatelessWidget {
                       borderRadius: BorderRadius.circular(6),
                       boxShadow: [
                         BoxShadow(
-                          color: amarillo_tanis.withOpacity(0.4),
+                          color: amarillo_tanis.withValues(alpha:0.4),
                           blurRadius: 6,
                           offset: const Offset(0, 2),
                         ),
@@ -1129,9 +1129,9 @@ class _BarBtn extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 7),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha:0.1),
           borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: color.withOpacity(0.4)),
+          border: Border.all(color: color.withValues(alpha:0.4)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
